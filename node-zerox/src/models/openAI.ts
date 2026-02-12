@@ -119,9 +119,12 @@ export default class OpenAIModel implements ModelInterface {
     }));
     messages.push({ role: "user", content: imageContents });
 
+    const baseUrl =
+      process.env.OPENAI_BASE_URL || "https://api.openai.com/v1/chat/completions";
+
     try {
       const response = await axios.post(
-        "https://api.openai.com/v1/chat/completions",
+        baseUrl,
         {
           messages,
           model: this.model,
@@ -132,6 +135,7 @@ export default class OpenAIModel implements ModelInterface {
             Authorization: `Bearer ${this.apiKey}`,
             "Content-Type": "application/json",
           },
+          timeout: 120000,
         }
       );
 
@@ -162,6 +166,9 @@ export default class OpenAIModel implements ModelInterface {
     prompt,
     schema,
   }: ExtractionArgs): Promise<ExtractionResponse> {
+    const baseUrl =
+      process.env.OPENAI_BASE_URL || "https://api.openai.com/v1/chat/completions";
+
     try {
       const messages: any = [];
 
@@ -175,7 +182,7 @@ export default class OpenAIModel implements ModelInterface {
       });
 
       const response = await axios.post(
-        "https://api.openai.com/v1/chat/completions",
+        baseUrl,
         {
           messages,
           model: this.model,
@@ -190,6 +197,7 @@ export default class OpenAIModel implements ModelInterface {
             Authorization: `Bearer ${this.apiKey}`,
             "Content-Type": "application/json",
           },
+          timeout: 120000,
         }
       );
 

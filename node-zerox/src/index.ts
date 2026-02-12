@@ -280,6 +280,7 @@ export const zerox = async ({
             trimEdges,
           });
 
+          console.log(`正在处理第 ${pageNumber} 页...`);
           let page: Page;
           try {
             let rawResponse: CompletionResponse | ExtractionResponse;
@@ -458,11 +459,11 @@ export const zerox = async ({
           directImageExtraction && !isStructuredDataFile(localPath)
             ? imagePaths.map((imagePath) => [imagePath])
             : enableHybridExtraction
-            ? imagePaths.map((imagePath, index) => ({
+              ? imagePaths.map((imagePath, index) => ({
                 imagePaths: [imagePath],
                 text: pages[index].content || "",
               }))
-            : pages.map((page) => page.content || "");
+              : pages.map((page) => page.content || "");
 
         extractionTasks.push(
           ...inputs.map((input, i) =>
@@ -476,7 +477,7 @@ export const zerox = async ({
           directImageExtraction && !isStructuredDataFile(localPath)
             ? imagePaths
             : enableHybridExtraction
-            ? {
+              ? {
                 imagePaths,
                 text: pages
                   .map((page, i) =>
@@ -484,7 +485,7 @@ export const zerox = async ({
                   )
                   .join(""),
               }
-            : pages
+              : pages
                 .map((page, i) =>
                   i === 0 ? page.content : "\n<hr><hr>\n" + page.content
                 )
@@ -581,11 +582,11 @@ export const zerox = async ({
       inputTokens: inputTokenCount,
       ...(ocrLogprobs.length || extractedLogprobs.length
         ? {
-            logprobs: {
-              ocr: !extractOnly ? ocrLogprobs : null,
-              extracted: schema ? extractedLogprobs : null,
-            },
-          }
+          logprobs: {
+            ocr: !extractOnly ? ocrLogprobs : null,
+            extracted: schema ? extractedLogprobs : null,
+          },
+        }
         : {}),
       outputTokens: outputTokenCount,
       pages,
@@ -593,15 +594,15 @@ export const zerox = async ({
         totalPages: pages.length,
         ocr: !extractOnly
           ? {
-              successful: numSuccessfulOCRRequests,
-              failed: numFailedOCRRequests,
-            }
+            successful: numSuccessfulOCRRequests,
+            failed: numFailedOCRRequests,
+          }
           : null,
         extracted: schema
           ? {
-              successful: numSuccessfulExtractionRequests,
-              failed: numFailedExtractionRequests,
-            }
+            successful: numSuccessfulExtractionRequests,
+            failed: numFailedExtractionRequests,
+          }
           : null,
       },
     };
